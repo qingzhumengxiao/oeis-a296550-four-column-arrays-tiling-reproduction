@@ -1,0 +1,7 @@
+'FourColumns.recurrence' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourColumns.initialValues' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourColumns.boardToCompositions' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourColumns.generatingFunctionCoefficients' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]

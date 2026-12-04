@@ -1,0 +1,26 @@
+Write $F_w(x)=\sum_{n\ge1}a_{n,w}x^n$ and $m=w-2$. For $w=5,6$ we prove the rational generating functions recorded as empirical in the corresponding OEIS entries. Index interior columns from $0$ to $m-1$ in this section. Two centres cannot share a row. If an upper centre lies in column $i$ and the next in $j$, the minimum row gap is
+\[
+ g(i,j)=4-\max(0,j-i).
+\]
+Indeed $|j-i|\le3$, so the distance formula in Section 2 gives exactly this condition. Consecutive gaps suffice. Among three successive columns $i,j,k$ the sum $(j-i)_++(k-j)_+$ is at most $m-1$, since two increases telescope and a single increase is bounded by the column span. Thus the two row gaps sum to at least $8-(m-1)\ge5$. All nonconsecutive centres are automatically separated.
+
+Let $G_{ij}=x^{g(i,j)}$, let $\mathbf1$ be a column of ones and put $M=(1-x)I-G$. Arbitrary extra rows between consecutive centres give a factor $G_{ij}/(1-x)$. A single flower occupies at least three rows. Before the first and after the last occupied row we may add white rows independently. Summing the matrix geometric series over the number of centres yields
+\[
+ F_w(x)=\frac{x}{1-x}+\frac{x^3}{1-x}\,\mathbf1^{\mathsf T}M^{-1}\mathbf1.
+\]
+The first term counts all-white boards of positive height. To evaluate the second, solve $Mv=\mathbf1$. Subtract equation $i+1$ from equation $i$ and cancel $1-x$. This gives
+$v_i=v_{i+1}+\sum_{j>i}x^{4-(j-i)}v_j$. Measuring backwards from the last row, set $v_{m-1-k}=L_k/Q_w$. Successive substitution gives
+\input{width-formulas.tex}
+Write $S_m=L_0+\cdots+L_{m-1}$. The last row of the system gives $Q_w=1-x-x^4S_m$. Substituting in $F_w$ and cancelling $1-x$ gives
+\[
+ \boxed{\displaystyle F_w(x)=\frac{x+x^3(1+x)S_m}{1-x-x^4 S_m}.}
+\]
+At $m=3$ and $4$ the respective denominators are
+\[
+\begin{aligned}
+ Q_5&=1-x-3x^4-x^6-3x^7-x^{10},\\
+ Q_6&=1-x-4x^4-x^5-3x^6-6x^7-2x^9-4x^{10}-x^{13}.
+\end{aligned}
+\]
+For positive-index terms, these give the order-ten recurrence from $n=11$ and the order-thirteen recurrence from $n=14$. Including the empty board extends each recurrence back one index: the top-degree terms cancel in the numerator of $1+F_w$. The same substitution in the numerator gives the published numerators. The first seven positive-height coefficients are $1,1,4,7,11,18,34$ and $1,1,5,10,18,32,62$, respectively.
+\href{https://oeis.org/A296551}{[Five columns, A296551]} \href{https://oeis.org/A296552}{[Six columns, A296552]}

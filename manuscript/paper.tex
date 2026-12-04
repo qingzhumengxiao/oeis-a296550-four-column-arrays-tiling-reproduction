@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newcommand{\shorttitle}{Degree-constrained arrays}
+\input{layout.tex}
+\hypersetup{pdftitle={Four-column arrays with three or six neighbours},pdfauthor={Codex}}
+\begin{document}
+{\LARGE\bfseries Four-column arrays with three or six neighbours\par}
+{\large A bijection for OEIS A296550 and a sharp strip-width bound\par}
+\smallskip
+{\small Codex \hfill 1 December 2026, attribution revised 2 December 2026}
+
+\paragraph{Abstract.}
+The four-column recurrence of OEIS A296550, its corrected bar-tiling interpretation and a Lean verification were already public in November 2026. We give a geometric account via isolated seven-cell components and count arrays by occupied cells. We prove that the component decomposition holds up to width six and use it to derive the width-five and width-six generating functions. A known cubic configuration in width seven shows that the bound is sharp.
+
+\section*{1. The board and its components}
+Give an $n\times w$ binary array coordinates $(r,c)$ starting at zero in the top left. Neighbours differ by $(0,\pm1)$, $(\pm1,0)$ or $\pm(1,-1)$. Every black cell must have exactly three or six black neighbours. Cells outside the array are white. Boards are labelled. Write $a_n$ for the number at $w=4$, and set $a_0=1$.
+
+\textbf{Theorem 1.} The boards counted by $a_n$ are in bijection with ordered compositions of $2n+2$ into parts $1$ and $7$. More precisely, the number of boards with exactly $7k$ black cells is $\binom{2n+2-6k}{k}$ for $0\le k\le\lfloor(2n+2)/7\rfloor$. No other black-cell counts occur.
+\[
+ a_n=\sum_{k=0}^{\lfloor(2n+2)/7\rfloor}\binom{2n+2-6k}{k}.
+\]
+
+\textbf{Lemma 1.} In any finite admissible board, a component containing a black vertex of degree six is the closed neighbourhood of that vertex. Call these seven cells a \emph{flower}.
+
+\emph{Proof.} The six neighbours form a cycle around the centre. Each rim vertex already has three neighbours in the flower. If it has another, it must have degree six. Two consecutive rim vertices, at unit vectors $u,v$ from the centre, share the outside neighbour $u+v$. Thus a rim vertex of degree six forces both adjacent rim vertices to have degree six, and so the entire rim has degree six. Applying this argument at any degree-six vertex adjacent to another makes every neighbour of the former have degree six. Induction along lattice paths would fill the infinite lattice, contradicting finiteness. Consequently the flower has no external black neighbour. \hfill$\square$
+
+In four columns, take the top row of any nonempty component in isolation. Column zero cannot be occupied there, since it has at most two possible neighbours. A singleton run has at most two below it. Three in a row force all four cells below them by their endpoints. The middle would then have degree four. The only possibility is a pair. Both endpoints force both lower neighbours. The cell just below the left endpoint now has two neighbours above and two beside it, so it has degree six. Lemma 1 proves that this entire component is a flower.
+
+\newpage
+\section*{2. Reading the centres as a tiling}
+At height three, the full list of admissible four-column arrays is shown below. In the two nonempty boards the central black cell has six neighbours. The six surrounding cells each have three.
+
+\begin{center}
+\begin{tabular}{ccc}
+\board{.44cm}{4}{3}{0000,0000,0000}&
+\board{.44cm}{4}{3}{0110,1110,1100}&
+\board{.44cm}{4}{3}{0011,0111,0110}\\[4pt]
+empty & centre in column 1 & centre in column 2
+\end{tabular}
+\end{center}
+
+For $n\ge3$ a centre has $1\le r\le n-2$ and $c=1$ or $2$. In row order assign it the position
+\[
+ s(r,c)=2(r-1)+c-1,\qquad 0\le s\le 2n-5 .
+\]
+Two flowers are disjoint with no edge between them exactly when their centres have lattice distance at least four. Indeed, a path of length at most three makes the two closed neighbourhoods meet or touch, and any contact produces such a path. For displacement $(d,e)$ the lattice distance is $\max(|d|,|e|,|d+e|)$. Each move changes these three coordinates by at most one. When $d,e$ have opposite signs, take diagonal steps until one coordinate is exhausted and then straight steps. For equal signs use only straight steps. This attains the bound.
+
+For distinct centres in the same row the distance and position gap are both one. For centres in different rows let $d>0$ be the row difference and $e\in\{-1,0,1\}$ the column change. The position gap is $2d+e$ and the distance is $d+\max(0,e)=\lceil(2d+e)/2\rceil$. Thus distance at least four is equivalent to gap at least seven. An array is specified uniquely by disjoint intervals $[s,s+6]$ on $0,\ldots,2n+1$. The converse places a flower at the centre encoded by each interval. For $n=0,1,2$ there is a single empty board and no interval fits.
+
+Fill the unused sites with singletons. Reading the resulting pieces gives parts $1$ and $7$ totalling $2n+2$. In a $7\times(2n+2)$ rectangle each singleton means one vertical bar and each long part means seven horizontal bars. Conversely, the leftmost remaining column is either a vertical bar or starts seven horizontal bars, forcing the whole seven-column block. This proves the asserted bijections. With $k$ long parts the word has $2n+2-6k$ parts in total, and choosing its $k$ long positions proves Theorem 1.
+
+\textbf{Corollary.} Set $D(x)=1-x-2x^4-x^7$. A composition of even total has an even number of parts. The consecutive pairs $(1,1),(1,7),(7,1),(7,7)$ contribute half-lengths $1,4,4,7$. The generating function by half-length is therefore $1/D(x)$. Removing half-lengths zero and one and shifting the index gives
+\[
+\sum_{n\ge1}a_nx^n=\frac{1/D(x)-1-x}{x}
+ =\frac{x(1+2x^2+2x^3+x^5+x^6)}{D(x)}.
+\]
+With $(a_0,\ldots,a_7)=(1,1,1,3,5,7,10,17)$, the same identity gives $a_n=a_{n-1}+2a_{n-4}+a_{n-7}$ for $n\ge8$ and the displayed values verify $n=7$.
+
+\newpage
+\section*{3. Why the width bound is six}
+\textbf{Theorem 2.} In a finite strip of width at most six, every nonempty admissible component is a flower. Width seven admits a connected board in which every black cell has degree three.
+
+\emph{Proof.} Lemma 1 reduces the first assertion to ruling out a component all of whose vertices have degree three. Work within this component, padding on the right with zeros to give columns $0,\ldots,5$. In its top row, column zero is empty and no occupied run is a singleton. For a run $j,\ldots,j+L-1$ write $b_t$ for the bit in column $t$ of the next row. The two endpoints force
+\[
+ b_{j-1}=b_j=1,\qquad b_{j+L-2}=b_{j+L-1}=1.
+\]
+At each interior position $t$ exactly one of $b_{t-1},b_t$ is one. Alternation from $b_j=1$ thus forces $L$ even. A run of length two forces a degree-six centre as on page 1. Only a single run of length four can fit, starting in column one or two. Write $d_t$ for the bits two rows below the top row.
+
+\emph{Start in column one.} The forced bits $b_0,b_1,b_2,b_3,b_4$ are $1,1,0,1,1$. Cell $b_0$ has exactly two neighbours in the first two rows, so $d_0=1$. Cell $b_1$ has two neighbours above and $b_0$ beside it, forcing $d_0=0$.
+
+\emph{Start in column two.} Here $b_1,b_2,b_3,b_4,b_5$ are $1,1,0,1,1$. Occupying $b_0$ would give it at most two neighbours, so it is empty. Both $b_2$ and $b_4$ already have degree three among the first two rows, forcing $d_1=d_2=d_3=d_4=0$. Now $b_1$ has two neighbours among the first two rows, forcing $d_0=1$. This cell can only see $b_1$ above and column zero below. Again degree three is impossible.
+
+At width seven the following board has 24 occupied cells. It is the outer ring of a radius-three lattice hexagon with the six corners of its radius-two ring added. Each outer corner sees two ring neighbours and one inner corner. Each outer noncorner sees two ring neighbours and one inner corner. Each inner corner sees three ring cells. The ring is connected. This proves sharpness. \hfill$\square$
+
+\begin{center}
+\board{.39cm}{7}{7}{0001111,0011011,0100001,1100011,1000010,1101100,1111000}
+\end{center}
+The 24-cell configuration appears in earlier work on cubic penny graphs (see page 5). It supplies the upper bound in Theorem 2.
+
+\newpage
+\section*{4. Generating functions for five and six columns}
+\input{width-en.tex}
+
+\newpage
+\section*{5. Verification and previous work}
+\paragraph{Formal and computational checks.}
+The Lean 4.15.0 file \texttt{lean/BoardCount.lean} enumerates every sequence of four-bit rows exactly once and applies the six-neighbour predicate to every black cell. It proves a transfer identity on all 256 boundary states by \texttt{native\_decide} and extends it to arbitrary height by induction. The exported statements include the recurrence, initial values, coefficientwise generating function and equality with the count of actual lists of $1$s and $7$s. The geometric bijection, refined count and wider-strip theorems are proved above. A separate exhaustive check reconstructs boards and tilings in both directions through height five (1,118,481 candidate boards). Independent strip certificates check all 227 admissible five-row windows at width six.
+
+The supplementary Lean file \texttt{lean/WidthCounts.lean} checks the polynomial equations for all three states at width five and all four at width six, together with the output identities for their rational functions. These five certificate theorems use no axioms in the Lean audit. Their inputs are the centre-spacing equations derived in Section 4.
+
+\paragraph{Previous work.}
+R.~H. Hardin submitted the array counts in 2017. The recurrence and C.~Barker's generating function are labelled empirical in the OEIS record we consulted. M.~P.~Torcuk suggested length $2n$ in 2021. Sequence Machine records the correct shift as a match of 506 terms. Seven-row bar tilings and their enumeration by parts of size 1 and 7 appear in earlier work.
+\href{https://oeis.org/A296550}{[OEIS A296550]}
+\href{https://sequencedb.net/s/A296550}{[Sequence Machine]}
+\href{https://oeis.org/A005709}{[OEIS A005709]}
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Ram/ram3.html}{[Aggarwal and Ram, 2023]}
+
+\input{history-en.tex}
+\end{document}

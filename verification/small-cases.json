@@ -1,0 +1,61 @@
+[
+  {
+    "n": 0,
+    "boards_examined": 1,
+    "valid_boards": 1,
+    "tilings_7_by_2n": 1,
+    "tilings_7_by_2n_plus_2": 1
+  },
+  {
+    "n": 1,
+    "boards_examined": 16,
+    "valid_boards": 1,
+    "tilings_7_by_2n": 1,
+    "tilings_7_by_2n_plus_2": 1
+  },
+  {
+    "n": 2,
+    "boards_examined": 256,
+    "valid_boards": 1,
+    "tilings_7_by_2n": 1,
+    "tilings_7_by_2n_plus_2": 1
+  },
+  {
+    "n": 3,
+    "boards_examined": 4096,
+    "valid_boards": 3,
+    "tilings_7_by_2n": 1,
+    "tilings_7_by_2n_plus_2": 3,
+    "all_3_by_4_boards_top_to_bottom": [
+      [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      [
+        "0110",
+        "1110",
+        "1100"
+      ],
+      [
+        "0011",
+        "0111",
+        "0110"
+      ]
+    ]
+  },
+  {
+    "n": 4,
+    "boards_examined": 65536,
+    "valid_boards": 5,
+    "tilings_7_by_2n": 3,
+    "tilings_7_by_2n_plus_2": 5
+  },
+  {
+    "n": 5,
+    "boards_examined": 1048576,
+    "valid_boards": 7,
+    "tilings_7_by_2n": 5,
+    "tilings_7_by_2n_plus_2": 7
+  }
+]
